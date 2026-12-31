@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31.12.2026-01.01.2027 BG cams</title>
+<style>
+body{margin:0;background:#101a3a;color:#f4f6ff;font:1rem/1.5 sans-serif}
+main{max-width:44rem;margin:auto;padding:2rem 1.2rem}
+h1,#clock,#left{text-align:center}
+#clock{font-size:clamp(2.6rem,14vw,5.5rem);color:#ffd36b;font-variant-numeric:tabular-nums}
+section{border-top:1px solid #34436f;padding:1rem 0}
+h2{margin:0;font-size:1.1rem}
+a{color:#ffd36b}
+</style>
+</head>
+<body>
+<main>
+<h1>31.12.2026-01.01.2027 BG cams</h1>
+<div id="clock">--:--:--</div>
+<p id="left">Bulgarian time</p>
+<div id="list"></div>
+</main>
+<script>
+const cams = [
+  ["Varna", "Dormition Cathedral", "https://www.skylinewebcams.com/en/webcam/bulgaria/varna/varna/dormition-cathedral.html"],
+  ["Sofia", "NDK and Bulgaria Square", "https://www.webcamsbg.com/rakovski-sofia-live-streaming-webcam-vremeto-trafik.html"],
+  ["Sofia", "City panorama", "https://worldviewstream.com/webcams/europe/bulgaria/sofia/sofia-panorama"],
+  ["Burgas", "Municipality webcam", "https://www.burgas.bg/bg/webcam"],
+  ["Veliko Tarnovo", "Panorama view over the city", "https://www.skylinewebcams.com/en/webcam/bulgaria/veliko-tarnovo/veliko-tarnovo/veliko-tarnovo.html"]
+];
+
+for (const [city, place, url] of cams) {
+  list.insertAdjacentHTML("beforeend",
+    `<section><h2>${city}</h2><p>${place}</p><a href="${url}" target="_blank" rel="noopener">Watch camera</a></section>`);
+}
+
+function tick() {
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString("en-GB", { timeZone: "Europe/Sofia" });
+  const s = Math.ceil((Date.UTC(2026, 11, 31, 22) - now) / 1000);
+  left.textContent = s > 0
+    ? `${Math.floor(s / 3600)} h ${Math.floor(s / 60) % 60} min ${s % 60} s to 2027`
+    : "Happy New Year!";
+}
+tick();
+setInterval(tick, 250);
+</script>
+</body>
+</html>
